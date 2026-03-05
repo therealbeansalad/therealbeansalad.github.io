@@ -1,0 +1,21 @@
+[Unit]
+Description=Vision-Based AoA Sensor Pipeline
+After=network.target can0.service
+Wants=can0.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/aoa-sensor
+ExecStart=/usr/bin/python3 -m vision.pipeline \
+    --camera 0 \
+    --calibration cal/calibration.json \
+    --log-level INFO
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
